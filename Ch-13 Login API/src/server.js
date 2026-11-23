@@ -18,6 +18,9 @@ app.use('/api', require('./routes/'));
 // http://localhost:8000/api/user/register
 // http://localhost:8000/api/user/login
 
+
+// http://localhost:8000/api/product : POST,GET,PATCH, DELETE
+
 app.listen(PORT, (err) => {
     if (err) {
         console.log("Error : ", err);

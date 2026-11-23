@@ -1,5 +1,14 @@
 const express = require('express');
+const { storage } = require('../../middleware/user.middleware')
 
-const userRoute = express.Router();
+const multer = require('multer');
+const { userRegister, userLogin } = require('../../controller/user/user.controller');
 
-module.exports = userRoute;
+const upload = multer({ storage });
+
+const userRouter = express.Router();
+
+userRouter.post('/register', upload.single('image'), userRegister);
+userRouter.post('/login', userLogin);
+
+module.exports = userRouter;
