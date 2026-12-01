@@ -41,6 +41,12 @@ const userSchema = new mongoose.Schema({
         enum: ["Active", "Inactive", "Suspended"],
         default: "Active"
     },
+    otp: {
+        type: Number,
+    },
+    expiryOTP: {
+        type: Date
+    },
     lastSeenAt: {
         type: String,
         default: ""

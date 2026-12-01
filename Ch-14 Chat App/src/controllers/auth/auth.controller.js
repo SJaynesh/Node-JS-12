@@ -46,12 +46,33 @@ module.exports.register = async (req, res) => {
         req.body.createdAt = moment().format("DD/MM/YYYY hh:mm:s a");
         req.body.updatedAt = moment().format("DD/MM/YYYY hh:mm:s a");
 
-        // Mail OTP
 
+        // Generate 6-digit OTP
+        const OTP = Math.floor(100000 + Math.random() * 900000);
+
+
+
+        req.body.otp = OTP;
+        // OTP Expiry (2 Minutes)
+        req.body.expiryOTP = new Date(Date.now() + 1000 * 60 * 2)
+
+        // 03:20 + 2 = 03:22
+
+        // 03:25 < 03:22
+
+        // 1 second = 1000 ms
+        // 60 second = 60000 ms  = 1 minutes
+
+        // 5 minutes = 300000
+
+        // Send OTP Email
         await transporter.sendMail({
-            from: '"ChAt App" <rw5.jaynesh.pc@gmail.com>',
+
+            from: '"ChatSphere" <rw5.jaynesh.pc@gmail.com>',
+
             to: req.body.email,
-            subject: "Welcome to ChAt App 🚀",
+
+            subject: "Your ChatSphere Verification Code 🔐",
 
             html: `
     <!DOCTYPE html>
@@ -59,55 +80,58 @@ module.exports.register = async (req, res) => {
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Welcome to ChAt App</title>
+        <title>ChatSphere OTP Verification</title>
     </head>
 
     <body style="
         margin: 0;
         padding: 0;
-        background-color: #f3f4f8;
+        background-color: #f1f5f9;
         font-family: Arial, Helvetica, sans-serif;
-        color: #1f2937;
+        color: #1e293b;
     ">
 
         <table width="100%" cellpadding="0" cellspacing="0"
-            style="background-color: #f3f4f8; padding: 35px 12px;">
+            style="background-color: #f1f5f9; padding: 40px 15px;">
 
             <tr>
                 <td align="center">
 
-                    <!-- Main Card -->
+                    <!-- Main Container -->
                     <table width="100%" cellpadding="0" cellspacing="0"
                         style="
-                            max-width: 600px;
+                            max-width: 580px;
                             background-color: #ffffff;
                             border-radius: 16px;
                             overflow: hidden;
+                            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
                         ">
 
                         <!-- Header -->
                         <tr>
                             <td align="center"
                                 style="
-                                    background-color: #4f46e5;
-                                    padding: 35px 25px;
+                                    padding: 35px 20px;
+                                    background: linear-gradient(135deg, #4338ca, #6366f1);
                                     color: #ffffff;
                                 ">
 
-                                <div style="
+                                <h1 style="
+                                    margin: 0;
                                     font-size: 30px;
-                                    font-weight: bold;
+                                    font-weight: 700;
                                     letter-spacing: 1px;
                                 ">
-                                    💬 ChAt App
-                                </div>
+                                    💬 ChatSphere
+                                </h1>
 
                                 <p style="
-                                    margin: 12px 0 0;
-                                    font-size: 14px;
+                                    margin: 10px 0 0;
+                                    font-size: 13px;
                                     color: #e0e7ff;
+                                    letter-spacing: 2px;
                                 ">
-                                    Connect. Communicate. Stay Connected.
+                                    CONNECT • CHAT • SHARE
                                 </p>
 
                             </td>
@@ -115,117 +139,149 @@ module.exports.register = async (req, res) => {
 
                         <!-- Body -->
                         <tr>
-                            <td style="padding: 35px 30px;">
+                            <td style="padding: 40px 30px;">
 
                                 <p style="
-                                    margin: 0 0 18px;
-                                    font-size: 15px;
-                                    color: #6b7280;
+                                    margin: 0 0 12px;
+                                    color: #6366f1;
+                                    font-size: 13px;
+                                    font-weight: bold;
+                                    letter-spacing: 1px;
                                 ">
-                                    HELLO THERE 👋
+                                    EMAIL VERIFICATION
                                 </p>
 
-                                <h1 style="
+                                <h2 style="
                                     margin: 0 0 18px;
                                     font-size: 27px;
                                     line-height: 1.4;
-                                    color: #111827;
+                                    color: #0f172a;
                                 ">
-                                    Welcome to ChAt App!
-                                </h1>
+                                    Verify Your Email Address
+                                </h2>
 
                                 <p style="
-                                    margin: 0 0 18px;
+                                    margin: 0 0 15px;
                                     font-size: 15px;
+                                    color: #475569;
                                     line-height: 1.8;
-                                    color: #4b5563;
                                 ">
-                                    We're excited to have you here.
-                                    Thank you for being a part of our community.
+                                    Hello there! 👋
                                 </p>
 
                                 <p style="
-                                    margin: 0 0 25px;
+                                    margin: 0 0 28px;
                                     font-size: 15px;
+                                    color: #475569;
                                     line-height: 1.8;
-                                    color: #4b5563;
                                 ">
-                                    ChAt App makes it easier to stay connected
-                                    and communicate with the people who matter.
-                                    We're glad you're joining us!
+                                    Welcome to <strong>ChatSphere</strong>!
+                                    We're excited to have you onboard.
+
+                                    To complete your registration, please
+                                    use the verification code below.
                                 </p>
 
-                                <!-- CTA Button -->
-                                <table cellpadding="0" cellspacing="0"
-                                    align="center"
-                                    style="margin: 10px auto 25px;">
+                                <!-- OTP Box -->
+                                <table width="100%" cellpadding="0"
+                                    cellspacing="0"
+                                    style="
+                                        background-color: #eef2ff;
+                                        border: 1px solid #c7d2fe;
+                                        border-radius: 12px;
+                                        margin-bottom: 25px;
+                                    ">
 
                                     <tr>
                                         <td align="center"
-                                            bgcolor="#4f46e5"
-                                            style="border-radius: 8px;">
+                                            style="padding: 28px 15px;">
 
-                                            <a href="https://example.com"
-                                                target="_blank"
-                                                style="
-                                                    display: inline-block;
-                                                    padding: 15px 30px;
-                                                    color: #ffffff;
-                                                    text-decoration: none;
-                                                    font-size: 15px;
-                                                    font-weight: bold;
-                                                    border-radius: 8px;
-                                                ">
-                                                Explore ChAt App →
-                                            </a>
+                                            <p style="
+                                                margin: 0 0 18px;
+                                                color: #4338ca;
+                                                font-size: 12px;
+                                                font-weight: bold;
+                                                letter-spacing: 2px;
+                                            ">
+                                                YOUR VERIFICATION CODE
+                                            </p>
+
+                                            <h1 style="
+                                                margin: 0;
+                                                color: #3730a3;
+                                                font-size: 36px;
+                                                font-weight: bold;
+                                                letter-spacing: 10px;
+                                            ">
+                                                ${OTP}
+                                            </h1>
+
+                                            <p style="
+                                                margin: 20px 0 0;
+                                                color: #64748b;
+                                                font-size: 13px;
+                                            ">
+                                                ⏱ This code is valid for
+                                                <strong>2 minutes</strong>.
+                                            </p>
 
                                         </td>
                                     </tr>
 
                                 </table>
 
-                                <!-- Info Box -->
-                                <table width="100%" cellpadding="0" cellspacing="0"
+                                <!-- Security Notice -->
+                                <table width="100%" cellpadding="0"
+                                    cellspacing="0"
                                     style="
-                                        background-color: #eef2ff;
-                                        border-radius: 10px;
+                                        background-color: #fff7ed;
+                                        border-left: 4px solid #f59e0b;
+                                        border-radius: 6px;
                                     ">
 
                                     <tr>
                                         <td style="
-                                            padding: 18px;
-                                            font-size: 14px;
+                                            padding: 16px;
+                                            color: #92400e;
+                                            font-size: 13px;
                                             line-height: 1.7;
-                                            color: #4338ca;
                                         ">
-                                            <strong>✨ What's next?</strong>
-                                            <br>
-                                            Explore the app, connect with others,
-                                            and enjoy your experience with ChAt App.
+
+                                            <strong>🔒 Security Notice</strong>
+
+                                            <p style="margin: 7px 0 0;">
+                                                Never share this verification
+                                                code with anyone.
+
+                                                Our team will never ask you
+                                                for your OTP.
+                                            </p>
+
                                         </td>
                                     </tr>
 
                                 </table>
 
                                 <p style="
-                                    margin: 28px 0 5px;
-                                    font-size: 15px;
-                                    line-height: 1.7;
-                                    color: #4b5563;
+                                    margin: 28px 0 0;
+                                    font-size: 14px;
+                                    line-height: 1.8;
+                                    color: #64748b;
                                 ">
-                                    If you have any questions, feel free to
-                                    contact our support team.
+                                    If you didn't request this verification
+                                    code, please ignore this email.
+                                    Your account will remain secure.
                                 </p>
 
                                 <p style="
-                                    margin: 20px 0 0;
+                                    margin: 28px 0 0;
                                     font-size: 15px;
-                                    line-height: 1.7;
-                                    color: #374151;
+                                    color: #334155;
+                                    line-height: 1.8;
                                 ">
-                                    Best regards,<br>
+                                    Best Regards,<br>
                                     <strong style="color: #4f46e5;">
-                                        The ChAt App Team
+                                        Team ChatSphere 💜
                                     </strong>
                                 </p>
 
@@ -236,37 +292,36 @@ module.exports.register = async (req, res) => {
                         <tr>
                             <td align="center"
                                 style="
-                                    background-color: #f9fafb;
-                                    border-top: 1px solid #e5e7eb;
-                                    padding: 22px 20px;
+                                    padding: 25px 20px;
+                                    background-color: #f8fafc;
+                                    border-top: 1px solid #e2e8f0;
                                 ">
 
                                 <p style="
                                     margin: 0 0 8px;
                                     font-size: 12px;
-                                    color: #6b7280;
+                                    color: #64748b;
                                 ">
-                                    Thank you for choosing ChAt App.
+                                    Making conversations more meaningful.
                                 </p>
 
                                 <p style="
                                     margin: 0;
-                                    font-size: 12px;
-                                    color: #9ca3af;
+                                    font-size: 11px;
+                                    color: #94a3b8;
                                     line-height: 1.7;
                                 ">
-                                    © ${new Date().getFullYear()} ChAt App.
+                                    © ${new Date().getFullYear()} ChatSphere.
                                     All rights reserved.
                                     <br>
-                                    This is an automated email. Please do not
-                                    reply directly to this message.
+                                    This is an automated email.
+                                    Please do not reply.
                                 </p>
 
                             </td>
                         </tr>
 
                     </table>
-                    <!-- End Main Card -->
 
                 </td>
             </tr>
@@ -277,6 +332,7 @@ module.exports.register = async (req, res) => {
     </html>
     `
         });
+
 
         const newUser = await Users.create(req.body);
 
