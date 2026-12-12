@@ -44,7 +44,7 @@ module.exports.MSG = {
     OTP_EXPIRED: "OTP expired",
     VERIFY_OTP: "OTP verified successfully",
     INVALID_OTP: "Invalid OTP",
-    MANY_TIME_OTP: "Please try agian after 60 minutes",
+    MANY_TIME_OTP: "Please try agian after 24 hours",
 
     /* ================= GENERAL ================= */
 

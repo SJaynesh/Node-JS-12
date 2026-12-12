@@ -47,6 +47,20 @@ const userSchema = new mongoose.Schema({
     expiryOTP: {
         type: Date
     },
+    attemp: {
+        type: Number,
+        default: 1
+    },
+    expiryAttemp: {
+        type: Date
+    },
+    verify: {
+        type: Number,
+        default: 0
+    },
+    expiryVerify: {
+        type: Date
+    },
     lastSeenAt: {
         type: String,
         default: ""
